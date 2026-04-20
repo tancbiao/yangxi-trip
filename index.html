@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五一阳西赶海之旅 · 3天2夜行程安排</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0284c7 100%);
+            min-height: 100vh;
+            padding: 16px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* 邀请函卡片 */
+        .invitation {
+            background: linear-gradient(145deg, #1e3a5f 0%, #0f4c75 100%);
+            border-radius: 20px;
+            padding: 28px 24px;
+            margin-bottom: 16px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .invitation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            animation: shimmer 8s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .invitation-eyebrow {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #7dd3fc;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .invitation-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: 4px;
+        }
+
+        .invitation-subtitle {
+            font-size: 14px;
+            color: #bae6fd;
+            margin-bottom: 20px;
+        }
+
+        .invitation-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #7dd3fc, transparent);
+            margin: 0 auto 20px;
+        }
+
+        .invitation-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .invitation-detail {
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .invitation-detail-label {
+            font-size: 10px;
+            color: #7dd3fc;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .invitation-detail-value {
+            font-size: 14px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .invitation-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .invitation-highlight {
+            background: rgba(255,255,255,0.12);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .invitation-cta {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #1e293b;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            display: inline-block;
+            box-shadow: 0 4px 16px rgba(245,158,11,0.4);
+        }
+
+        .invitation-note {
+            margin-top: 16px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 24px 16px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 100%);
+            border-radius: 20px 20px 0 0;
+            margin-bottom: 0;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #e0f2fe;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .header-sub {
+            font-size: 13px;
+            color: #bae6fd;
+        }
+
+        .header-dates {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .date-chip {
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        /* 潮汐信息卡片 */
+        .tide-card {
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            color: #fff;
+        }
+
+        .tide-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .tide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .tide-day {
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .tide-day-label {
+            font-size: 10px;
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+
+        .tide-day-time {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .tide-day-score {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        /* Cards */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            margin: 12px 0;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-header {
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header.day1 { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+        .card-header.day2 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .card-header.day3 { background: linear-gradient(135deg, #10b981, #34d399); }
+
+        .card-header-icon {
+            font-size: 20px;
+        }
+
+        .card-header-title {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card-header-tag {
+            margin-left: auto;
+            background: rgba(255,255,255,0.22);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 10px;
+            color: #fff;
+        }
+
+        .card-body {
+            padding: 14px 18px;
+        }
+
+        /* Timeline items */
+        .timeline-item {
+            display: flex;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .timeline-item:first-child {
+            padding-top: 0;
+        }
+
+        .timeline-time {
+            min-width: 48px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            padding-top: 2px;
+        }
+
+        .timeline-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #3b82f6;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .timeline-dot.highlight {
+            background: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245,158,11,0.2);
+        }
+
+        .timeline-dot.tide {
+            background: #14b8a6;
+            box-shadow: 0 0 0 3px rgba(20,184,166,0.2);
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 2px;
+        }
+
+        .timeline-desc {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .timeline-emoji {
+            font-size: 14px;
+            margin-right: 3px;
+        }
+
+        /* Weather notice */
+        .weather-notice {
+            background: linear-gradient(135deg, #7c3aed, #a78bfa);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            color: #fff;
+        }
+
+        .weather-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .weather-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .weather-item {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .weather-item-label {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .weather-item-value {
+            font-weight: 600;
+        }
+
+        /* Tags */
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #475569;
+        }
+
+        .tag-icon {
+            font-size: 12px;
+        }
+
+        /* Stuff list */
+        .stuff-category {
+            margin-bottom: 12px;
+        }
+
+        .stuff-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .stuff-category-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stuff-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stuff-item {
+            background: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #475569;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7dd3fc;
+            font-size: 12px;
+        }
+
+        .footer-emoji {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- 邀请函 -->
+        <div class="invitation">
+            <div class="invitation-eyebrow">🌊 INVITATION</div>
+            <div class="invitation-title">五一阳西赶海之旅</div>
+            <div class="invitation-subtitle">邀请你来玩！</div>
+            <div class="invitation-divider"></div>
+
+            <div class="invitation-details">
+                <div class="invitation-detail">
+                    <div class="invitation-detail-label">📅 日期</div>
+                    <div class="invitation-detail-value">5月1日-3日</div>
+                </div>
+                <div class="invitation-detail">
+                    <div class="invitation-detail-label">📍 地点</div>
+                    <div class="invitation-detail-value">南山海 + 沙扒湾</div>
+                </div>
+                <div class="invitation-detail">
+                    <div class="invitation-detail-label">⏱️ 时长</div>
+                    <div class="invitation-detail-value">3天2夜</div>
+                </div>
+                <div class="invitation-detail">
+                    <div class="invitation-detail-label">🚗 交通</div>
+                    <div class="invitation-detail-value">自驾出发</div>
+                </div>
+            </div>
+
+            <div class="invitation-highlights">
+                <span class="invitation-highlight">🌊 下午赶海</span>
+                <span class="invitation-highlight">🏰 沙堡大赛</span>
+                <span class="invitation-highlight">🦐 海鲜大餐</span>
+                <span class="invitation-highlight">🏠 别墅轰趴</span>
+                <span class="invitation-highlight">🍜 逛美食街</span>
+                <span class="invitation-highlight">🍺 清吧小酌</span>
+            </div>
+
+            <div class="invitation-cta">🐚 带上家人朋友一起来！</div>
+            <div class="invitation-note">适合带娃家庭 / 爱玩的小年轻 / 团建小队</div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-badge">🏝️ 广东阳江 · 阳西县 · 南山海</div>
+            <h1>📋 详细行程安排</h1>
+            <div class="header-sub">Day by Day · 完整版</div>
+            <div class="header-dates">
+                <span class="date-chip">📅 5月1日 · 南山海</span>
+                <span class="date-chip">📅 5月2日 · 沙扒湾</span>
+                <span class="date-chip">📅 5月3日 · 返程</span>
+            </div>
+        </div>
+
+        <!-- 潮汐信息 -->
+        <div class="tide-card">
+            <div class="tide-header">
+                🌊 潮汐预报（沙扒湾）
+                <span style="margin-left: auto; font-size: 11px; opacity: 0.8; font-weight: 400;">大潮·活汛·最佳赶海期</span>
+            </div>
+            <div class="tide-grid">
+                <div class="tide-day">
+                    <div class="tide-day-label">5月1日 · 农历十五</div>
+                    <div class="tide-day-time">🌊 12:54-16:54</div>
+                    <div class="tide-day-score">⭐ 71分</div>
+                </div>
+                <div class="tide-day">
+                    <div class="tide-day-label">5月2日 · 农历十六</div>
+                    <div class="tide-day-time">🌊 13:32-17:32</div>
+                    <div class="tide-day-score">⭐ 75分</div>
+                </div>
+                <div class="tide-day">
+                    <div class="tide-day-label">5月3日 · 农历十七</div>
+                    <div class="tide-day-time">🌊 14:11-18:11</div>
+                    <div class="tide-day-score">⭐ 76分</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 1 -->
+        <div class="card">
+            <div class="card-header day1">
+                <span class="card-header-icon">☀️</span>
+                <span class="card-header-title">Day 1 · 5月1日 · 南山海</span>
+                <span class="card-header-tag">到达日</span>
+            </div>
+            <div class="card-body">
+                <div class="timeline-item">
+                    <div class="timeline-time">08:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🚗</span>江门出发，自驾前往南山海</div>
+                        <div class="timeline-desc">预计车程 3.5-4 小时</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">12:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🏠</span>抵达南山海公寓，安顿入住</div>
+                        <div class="timeline-desc">放行李、稍作休整</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">12:54</div>
+                    <div class="timeline-dot tide"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🌊</span>南山海赶海 ⭐</div>
+                        <div class="timeline-desc">低潮时段！挖螺、捉蟹、捡贝壳</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">17:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🦐</span>去市场买海鲜，回来做饭</div>
+                        <div class="timeline-desc">自带食材 + 采购新鲜海鲜</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">19:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🍳</span>公寓海鲜大餐</div>
+                        <div class="timeline-desc">大家分工做饭，边吃边聊</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">21:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🎲</span>公寓娱乐</div>
+                        <div class="timeline-desc">麻将 · Switch · 星空夜聊</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="card">
+            <div class="card-header day2">
+                <span class="card-header-icon">🌅</span>
+                <span class="card-header-title">Day 2 · 5月2日 · 南山海 → 沙扒湾</span>
+                <span class="card-header-tag">最丰富</span>
+            </div>
+            <div class="card-body">
+                <div class="timeline-item">
+                    <div class="timeline-time">08:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🍳</span>悠闲做早餐</div>
+                        <div class="timeline-desc">煮粥/面条，边吃边玩</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">09:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🎮</span>海边/公寓自由活动</div>
+                        <div class="timeline-desc">玩游戏机、继续海边玩、沙堡</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">11:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🏠</span>退房，出发前往沙扒湾</div>
+                        <div class="timeline-desc">车程约10分钟</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">12:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🏡</span>抵达沙扒湾，入住别墅</div>
+                        <div class="timeline-desc">放行李、休整</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">13:32</div>
+                    <div class="timeline-dot tide"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🌊</span>沙扒湾赶海 ⭐⭐</div>
+                        <div class="timeline-desc">评分75分！最佳时段</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">17:30</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🍜</span>逛美食街，吃晚饭</div>
+                        <div class="timeline-desc">沙扒镇美食街，海鲜/小吃</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">20:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🍺</span>清吧/酒吧 🎵</div>
+                        <div class="timeline-desc">沙扒镇清吧/音乐酒吧小酌</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">22:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🏡</span>回别墅休息</div>
+                        <div class="timeline-desc">别墅轰趴 / 打牌 / 聊天</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="card">
+            <div class="card-header day3">
+                <span class="card-header-icon">🏖️</span>
+                <span class="card-header-title">Day 3 · 5月3日 · 沙扒湾 → 返程</span>
+                <span class="card-header-tag">轻松</span>
+            </div>
+            <div class="card-body">
+                <div class="timeline-item">
+                    <div class="timeline-time">08:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">😴</span>睡到自然醒</div>
+                        <div class="timeline-desc">赶海日后的补觉时间</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">09:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🍵</span>早茶 / 最后海边漫步</div>
+                        <div class="timeline-desc">拍照留念，发朋友圈 📸</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">11:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🏠</span>收拾行李，退房</div>
+                        <div class="timeline-desc">检查不要遗漏物品</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">12:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🚗</span>出发返回江门</div>
+                        <div class="timeline-desc">预计下午 4 点到家</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">16:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title"><span class="timeline-emoji">🎉</span>活动结束，期待下次！</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 天气提醒 -->
+        <div class="weather-notice">
+            <div class="weather-header">
+                🌧️ 天气预报提醒（阳西）
+            </div>
+            <div class="weather-items">
+                <div class="weather-item">
+                    <div class="weather-item-label">5月1日</div>
+                    <div class="weather-item-value">中雨 🌧️</div>
+                </div>
+                <div class="weather-item">
+                    <div class="weather-item-label">5月2日</div>
+                    <div class="weather-item-value">中雨 🌧️</div>
+                </div>
+                <div class="weather-item">
+                    <div class="weather-item-label">5月3日</div>
+                    <div class="weather-item-value">小雨 🌧️</div>
+                </div>
+            </div>
+            <div style="margin-top: 10px; font-size: 11px; opacity: 0.85; line-height: 1.5;">
+                💡 建议：备好雨具（雨衣更方便赶海）、沙滩防水袋，注意安全！
+            </div>
+        </div>
+
+        <!-- 物品清单 -->
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #ec4899, #f472b6);">
+                <span class="card-header-icon">🎒</span>
+                <span class="card-header-title">必备物品清单</span>
+            </div>
+            <div class="card-body">
+                <div class="stuff-category">
+                    <div class="stuff-category-title">🌊 赶海装备</div>
+                    <div class="stuff-items">
+                        <span class="stuff-item">🔦 头灯/手电</span>
+                        <span class="stuff-item">🪣 铲子/耙子</span>
+                        <span class="stuff-item">🪣 小水桶</span>
+                        <span class="stuff-item">👟 涉水鞋</span>
+                        <span class="stuff-item">🧤 防水手套</span>
+                        <span class="stuff-item">🧴 防晒霜 SPF50+</span>
+                        <span class="stuff-item">🧥 雨衣（必带！）</span>
+                    </div>
+                </div>
+                <div class="stuff-category">
+                    <div class="stuff-category-title">🏖️ 沙滩装备</div>
+                    <div class="stuff-items">
+                        <span class="stuff-item">⛺ 沙滩帐篷/遮阳伞</span>
+                        <span class="stuff-item">🪣 挖沙工具</span>
+                        <span class="stuff-item">👡 洞洞鞋</span>
+                        <span class="stuff-item">🛁 大浴巾</span>
+                        <span class="stuff-item">🧢 防晒帽/墨镜</span>
+                        <span class="stuff-item">🛍️ 防水沙滩袋</span>
+                    </div>
+                </div>
+                <div class="stuff-category">
+                    <div class="stuff-category-title">🎮 公寓/别墅娱乐</div>
+                    <div class="stuff-items">
+                        <span class="stuff-item">🎮 Switch</span>
+                        <span class="stuff-item">📺 HDMI 线</span>
+                        <span class="stuff-item">🃏 扑克牌</span>
+                        <span class="stuff-item">🍿 零食饮料</span>
+                    </div>
+                </div>
+                <div class="stuff-category">
+                    <div class="stuff-category-title">🍳 自带粮食建议</div>
+                    <div class="stuff-items">
+                        <span class="stuff-item">🥣 粥料/面条</span>
+                        <span class="stuff-item">🥬 耐放蔬菜</span>
+                        <span class="stuff-item">🥩 一些冻肉</span>
+                        <span class="stuff-item">🍚 大米/调味品</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-emoji">🐚</div>
+            <div>祝你们玩得开心！</div>
+            <div style="margin-top: 4px; opacity: 0.7;">南山海 · 沙扒镇 · 阳江市阳西县</div>
+        </div>
+
+    </div>
+</body>
+</html>
